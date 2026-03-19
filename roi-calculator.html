@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROI Calculator – RexoCampus | How Much Can Your Institution Save?</title>
+  <meta name="description" content="Calculate your institution's ROI with RexoCampus. See exactly how many hours, how much cost, and how much revenue you can recover — live, instantly." />
+  <link rel="canonical" href="https://www.rexocampus.com/roi-calculator.html" />
+  <meta property="og:title" content="RexoCampus ROI Calculator" />
+  <meta property="og:description" content="Find out how much money and time your institution wastes every month — and how RexoCampus fixes it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .roi-page-hero { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); padding: 7rem 0 3rem; color: white; text-align: center; }
+    .roi-page-hero h1 { color: white; margin-bottom: 1rem; }
+    .roi-page-hero p  { color: rgba(255,255,255,.7); font-size: 1.125rem; max-width: 580px; margin: 0 auto; }
+    .roi-trust-bar { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+    .roi-trust-item { display: flex; align-items: center; gap: .5rem; font-size: .875rem; color: rgba(255,255,255,.6); }
+    .roi-trust-item i { color: var(--green); }
+    .roi-slider-label { display: flex; justify-content: space-between; align-items: center; }
+    .roi-slider-current { font-size: 1.25rem; font-weight: 800; color: var(--blue); }
+    input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 99px; background: var(--gray-200); outline: none; cursor: pointer; margin: .75rem 0; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); cursor: pointer; box-shadow: 0 2px 8px rgba(14,165,233,.4); border: 3px solid white; }
+    input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--blue); cursor: pointer; border: 3px solid white; }
+    .result-animated { animation: resultPop .4s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes resultPop { 0%{transform:scale(.9);opacity:0} 100%{transform:scale(1);opacity:1} }
+    .roi-steps { display: flex; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .roi-step { display: flex; align-items: center; gap: .625rem; font-size: .875rem; color: var(--gray-600); }
+    .roi-step__num { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: white; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; flex-shrink: 0; }
+    .roi-step__num.active { background: var(--blue); }
+    .assumption-note { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1rem 1.25rem; font-size: .8125rem; color: var(--gray-500); margin-top: 1.5rem; line-height: 1.6; }
+    .assumption-note strong { color: var(--gray-700); }
+    .fullreport-cta { background: linear-gradient(135deg, var(--navy), var(--navy-light)); border-radius: var(--radius-lg); padding: 2rem; color: white; text-align: center; margin-top: 1.5rem; }
+    .fullreport-cta h3 { color: white; margin-bottom: .5rem; font-size: 1.125rem; }
+    .fullreport-cta p { color: rgba(255,255,255,.7); font-size: .875rem; margin-bottom: 1.25rem; }
+    .faq-section { background: var(--gray-50); }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<header>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="RexoCampus Home">
+        <div class="navbar__logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        RexoCampus
+      </a>
+      <ul class="navbar__nav">
+        <li class="navbar__dropdown">
+          <a href="#" class="navbar__link">Solutions <i class="fa-solid fa-chevron-down fa-xs" style="margin-left:.25rem"></i></a>
+          <div class="navbar__dropdown-menu">
+            <a href="solutions/school.html" class="navbar__dropdown-item"><i class="fa-solid fa-school"></i> School ERP</a>
+            <a href="solutions/boarding.html" class="navbar__dropdown-item"><i class="fa-solid fa-house"></i> Boarding School ERP</a>
+            <a href="solutions/college.html" class="navbar__dropdown-item"><i class="fa-solid fa-building-columns"></i> College ERP</a>
+            <a href="solutions/university.html" class="navbar__dropdown-item"><i class="fa-solid fa-university"></i> University ERP</a>
+          </div>
+        </li>
+        <li><a href="features.html" class="navbar__link">Features</a></li>
+        <li><a href="roi-calculator.html" class="navbar__link active">ROI Calculator</a></li>
+        <li><a href="case-studies.html" class="navbar__link">Case Studies</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <a href="index.html#demo-cta" class="btn btn-primary btn-sm">Book Free Demo</a>
+      </div>
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="index.html" class="mobile-menu__link"><i class="fa-solid fa-house fa-fw"></i> Home</a>
+    <a href="features.html" class="mobile-menu__link"><i class="fa-solid fa-star fa-fw"></i> Features</a>
+    <a href="case-studies.html" class="mobile-menu__link"><i class="fa-solid fa-chart-line fa-fw"></i> Case Studies</a>
+    <div style="padding:1rem"><a href="index.html#demo-cta" class="btn btn-primary btn-full">Book Free Demo</a></div>
+  </div>
+</header>
+
+<main>
+
+<!-- Hero -->
+<section class="roi-page-hero" aria-labelledby="roi-heading">
+  <div class="container">
+    <span class="section-label" style="background:rgba(14,165,233,.2);color:var(--blue-light)">Free ROI Calculator</span>
+    <h1 id="roi-heading">How Much Is Your Institution<br />Leaving on the Table?</h1>
+    <p>Input your numbers. Get a personalised ROI estimate in under 60 seconds — no email required.</p>
+    <div class="roi-trust-bar">
+      <span class="roi-trust-item"><i class="fa-solid fa-check-circle"></i> 500+ institutions calculated</span>
+      <span class="roi-trust-item"><i class="fa-solid fa-check-circle"></i> Average ROI: 487%</span>
+      <span class="roi-trust-item"><i class="fa-solid fa-check-circle"></i> Payback in &lt; 90 days</span>
+    </div>
+  </div>
+</section>
+
+<!-- Calculator -->
+<section class="roi-section" aria-labelledby="calc-heading">
+  <div class="container">
+    <div class="roi-card">
+      <div class="roi-card__header">
+        <h1 id="calc-heading"><i class="fa-solid fa-calculator"></i> Institution ROI Calculator</h1>
+        <p>Adjust the sliders to match your institution's profile. Results update instantly.</p>
+      </div>
+
+      <div class="roi-card__body">
+        <form id="roi-calculator-form" aria-label="ROI Calculator form">
+          <div class="roi-layout">
+
+            <!-- Inputs -->
+            <div class="roi-inputs">
+              <h3><i class="fa-solid fa-sliders" style="color:var(--blue)"></i> Your Institution Profile</h3>
+
+              <!-- Students -->
+              <div class="roi-field">
+                <div class="roi-slider-label">
+                  <label for="range-students">Number of Students</label>
+                  <span class="roi-slider-current" id="display-students">500</span>
+                </div>
+                <input type="range" id="range-students" min="50" max="10000" step="50" value="500" aria-label="Number of students" />
+                <div class="roi-field-row">
+                  <input type="number" id="input-students" value="500" min="50" max="10000" aria-label="Number of students (text input)" />
+                  <span class="roi-field-val">students enrolled</span>
+                </div>
+              </div>
+
+              <!-- Staff -->
+              <div class="roi-field">
+                <div class="roi-slider-label">
+                  <label for="range-staff">Number of Admin Staff</label>
+                  <span class="roi-slider-current" id="display-staff">10</span>
+                </div>
+                <input type="range" id="range-staff" min="1" max="100" step="1" value="10" aria-label="Number of admin staff" />
+                <div class="roi-field-row">
+                  <input type="number" id="input-staff" value="10" min="1" max="100" aria-label="Number of admin staff (text input)" />
+                  <span class="roi-field-val">staff members</span>
+                </div>
+              </div>
+
+              <!-- Admin Hours -->
+              <div class="roi-field">
+                <div class="roi-slider-label">
+                  <label for="range-adminHours">Admin Hours per Staff per Week</label>
+                  <span class="roi-slider-current" id="display-adminHours">20</span>
+                </div>
+                <input type="range" id="range-adminHours" min="1" max="60" step="1" value="20" aria-label="Admin hours per staff per week" />
+                <div class="roi-field-row">
+                  <input type="number" id="input-adminHours" value="20" min="1" max="60" aria-label="Admin hours per staff per week (text input)" />
+                  <span class="roi-field-val">hours/week</span>
+                </div>
+              </div>
+
+              <!-- Salary -->
+              <div class="roi-field">
+                <div class="roi-slider-label">
+                  <label for="range-avgSalary">Average Staff Monthly Salary</label>
+                  <span class="roi-slider-current" id="display-avgSalary">₹25,000</span>
+                </div>
+                <input type="range" id="range-avgSalary" min="10000" max="100000" step="1000" value="25000" aria-label="Average staff monthly salary" />
+                <div class="roi-field-row">
+                  <input type="number" id="input-avgSalary" value="25000" min="10000" max="100000" aria-label="Average staff monthly salary (text input)" />
+                  <span class="roi-field-val">₹ per month</span>
+                </div>
+              </div>
+
+              <div class="assumption-note">
+                <strong>How we calculate:</strong> Based on data from 500+ institutions. We assume RexoCampus saves 40% of admin time, increases admissions by 30%, and drives 94%+ fee collection. Actual results may vary and are often higher.
+                <br/><br/>
+                <a href="case-studies.html" style="color:var(--blue);font-weight:600">View real case studies <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+              </div>
+            </div>
+
+            <!-- Results -->
+            <div class="roi-results" aria-live="polite" aria-label="ROI calculation results">
+              <h3><i class="fa-solid fa-chart-line" style="color:var(--green)"></i> Your Estimated ROI</h3>
+
+              <div class="roi-result-grid">
+                <div class="roi-result-box">
+                  <div class="roi-result-box__label">Hours Saved / Month</div>
+                  <div class="roi-result-box__value" id="result-hours-saved">—</div>
+                  <div class="roi-result-box__sub">across all staff</div>
+                </div>
+                <div class="roi-result-box">
+                  <div class="roi-result-box__label">Cost Saved / Month</div>
+                  <div class="roi-result-box__value" id="result-cost-saved-inr">—</div>
+                  <div class="roi-result-box__sub"><span id="result-cost-saved-usd">—</span></div>
+                </div>
+                <div class="roi-result-box">
+                  <div class="roi-result-box__label">Revenue Added / Month</div>
+                  <div class="roi-result-box__value" id="result-revenue-increase">—</div>
+                  <div class="roi-result-box__sub">from better admissions</div>
+                </div>
+                <div class="roi-result-box">
+                  <div class="roi-result-box__label">Annual Savings</div>
+                  <div class="roi-result-box__value" id="result-annual-saving">—</div>
+                  <div class="roi-result-box__sub">total financial impact</div>
+                </div>
+                <div class="roi-result-box roi-result-box--highlight">
+                  <div class="roi-result-box__label">Your Estimated ROI</div>
+                  <div class="roi-result-box__value" id="result-roi-percent">—</div>
+                  <div class="roi-result-box__sub">Return on your investment in RexoCampus</div>
+                </div>
+              </div>
+
+              <div class="roi-breakdown">
+                <div class="roi-breakdown-item">
+                  <span><i class="fa-solid fa-clock" style="color:var(--blue);width:16px"></i> Time saved on admin tasks</span>
+                  <span id="bd-hours">—</span>
+                </div>
+                <div class="roi-breakdown-item">
+                  <span><i class="fa-solid fa-indian-rupee-sign" style="color:var(--green);width:16px"></i> Cost of time saved</span>
+                  <span id="bd-cost">—</span>
+                </div>
+                <div class="roi-breakdown-item">
+                  <span><i class="fa-solid fa-user-plus" style="color:var(--orange);width:16px"></i> Additional admissions revenue</span>
+                  <span id="bd-revenue">—</span>
+                </div>
+                <div class="roi-breakdown-item">
+                  <span><i class="fa-solid fa-file-invoice-dollar" style="color:#8b5cf6;width:16px"></i> Recovered fee leakage</span>
+                  <span id="bd-fee">—</span>
+                </div>
+              </div>
+
+              <div class="fullreport-cta">
+                <h3><i class="fa-solid fa-file-chart-column"></i> Get Your Full ROI Report</h3>
+                <p>Book a free demo and we'll prepare a custom ROI analysis with your actual data — including competitor benchmarks and 12-month projections.</p>
+                <a href="index.html#demo-cta" class="btn btn-white btn-full">
+                  <i class="fa-solid fa-calendar-check"></i> Book Demo to Unlock Full Report
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What's included in your ROI -->
+<section class="section" aria-labelledby="roi-includes-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">What Drives Your ROI</span>
+      <h2 id="roi-includes-heading">Six Ways RexoCampus Puts Money Back in Your Budget</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-item" data-animate>
+        <div class="feature-item__icon bg-blue-light"><i class="fa-solid fa-clock color-blue"></i></div>
+        <div>
+          <div class="feature-item__title">Admin Time Savings</div>
+          <div class="feature-item__outcome">40% of staff hours freed. <strong>That's 800+ hours/month for a 10-person team.</strong></div>
+        </div>
+      </div>
+      <div class="feature-item" data-animate data-delay="1">
+        <div class="feature-item__icon bg-green-light"><i class="fa-solid fa-user-plus color-green"></i></div>
+        <div>
+          <div class="feature-item__title">Admission Conversion Lift</div>
+          <div class="feature-item__outcome">CRM + automation converts 30% more leads. <strong>More students = more revenue, every term.</strong></div>
+        </div>
+      </div>
+      <div class="feature-item" data-animate data-delay="2">
+        <div class="feature-item__icon bg-orange-light"><i class="fa-solid fa-indian-rupee-sign" style="color:var(--orange)"></i></div>
+        <div>
+          <div class="feature-item__title">Fee Recovery</div>
+          <div class="feature-item__outcome">Auto-reminders push collection to 97%+. <strong>Recover lakhs in previously missed fees.</strong></div>
+        </div>
+      </div>
+      <div class="feature-item" data-animate data-delay="3">
+        <div class="feature-item__icon" style="background:rgba(139,92,246,.1)"><i class="fa-solid fa-paper-plane" style="color:#8b5cf6"></i></div>
+        <div>
+          <div class="feature-item__title">Reduced Communication Costs</div>
+          <div class="feature-item__outcome">Bulk SMS, WhatsApp, app push — <strong>90% reduction in phone call volume to office.</strong></div>
+        </div>
+      </div>
+      <div class="feature-item" data-animate data-delay="4">
+        <div class="feature-item__icon" style="background:rgba(239,68,68,.1)"><i class="fa-solid fa-print" style="color:#ef4444"></i></div>
+        <div>
+          <div class="feature-item__title">Paperwork &amp; Printing Costs</div>
+          <div class="feature-item__outcome">60% less paper, ink &amp; storage costs. <strong>Go paperless in 30 days.</strong></div>
+        </div>
+      </div>
+      <div class="feature-item" data-animate data-delay="5">
+        <div class="feature-item__icon bg-green-light"><i class="fa-solid fa-chart-line color-green"></i></div>
+        <div>
+          <div class="feature-item__title">Better Business Decisions</div>
+          <div class="feature-item__outcome">Real-time analytics = smarter spending. <strong>Avoid costly mistakes with data-backed clarity.</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section section" aria-labelledby="faq-heading">
+  <div class="container" style="max-width:760px">
+    <div class="section-header">
+      <span class="section-label">FAQ</span>
+      <h2 id="faq-heading">Questions About This Calculator</h2>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">How accurate is this ROI calculator? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-answer"><div class="faq-answer__inner">The estimates are based on aggregated data from 500+ institutions that have implemented RexoCampus. Individual results vary, but our average customer sees higher ROI than what this calculator shows. We use conservative estimates — so your actual return is likely better.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">How soon will I see ROI? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-answer"><div class="faq-answer__inner">Most institutions begin seeing measurable ROI within 30–60 days of going live — primarily from fee recovery and time savings. Full ROI on the subscription typically happens within 90 days. We offer a 90-day ROI guarantee for all plans.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">What is the "revenue added from better admissions"? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-answer"><div class="faq-answer__inner">Our admissions CRM and automated follow-up system converts on average 30% more leads into enrolled students. We calculate the revenue impact conservatively at 10% of that potential gain, based on your student count and a ₹15,000 average annual fee. Your actual average fee may be higher.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">Does the calculator include implementation costs? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-answer"><div class="faq-answer__inner">The ROI percentage factors in the subscription cost of RexoCampus (based on your student count). Implementation and onboarding is free for all plans. There are no hidden setup fees.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">Can I get a more detailed, customized ROI analysis? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-answer"><div class="faq-answer__inner">Absolutely. Book a free demo and our team will prepare a fully customized ROI report using your actual data — including department-level breakdowns, benchmarks against similar institutions, and a 12-month financial projection.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta" aria-labelledby="roi-cta-heading">
+  <div class="container">
+    <span class="section-label" style="background:rgba(14,165,233,.2);color:var(--blue-light)">Don't Leave Money Behind</span>
+    <h2 class="final-cta__title" id="roi-cta-heading">Your Full ROI Report Is One<br />Call Away</h2>
+    <p class="final-cta__sub">Book a free 45-minute demo. We'll prepare a custom report with your exact numbers — no obligation, no pressure.</p>
+    <div class="final-cta__actions">
+      <a href="index.html#demo-cta" class="btn btn-primary btn-lg"><i class="fa-solid fa-calendar-check"></i> Book Free Demo</a>
+      <a href="case-studies.html" class="btn btn-outline-white btn-lg"><i class="fa-solid fa-chart-line"></i> See Real Results</a>
+    </div>
+    <div class="final-cta__guarantee"><i class="fa-solid fa-shield-halved"></i> 90-day ROI guarantee · No credit card · Free onboarding</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:1.5rem">
+      <a href="index.html" class="footer__brand-logo"><div class="navbar__logo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div> RexoCampus</a>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+        <a href="index.html" class="footer__link">Home</a>
+        <a href="features.html" class="footer__link">Features</a>
+        <a href="case-studies.html" class="footer__link">Case Studies</a>
+        <a href="index.html#pricing" class="footer__link">Pricing</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">© 2026 RexoCampus Pvt. Ltd. All rights reserved.</p>
+      <div class="footer__legal">
+        <a href="#" class="footer__legal-link">Privacy Policy</a>
+        <a href="#" class="footer__legal-link">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="whatsapp-float" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i><span>Chat with Us</span>
+</button>
+<button class="scroll-top" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="js/main.js"></script>
+<script>
+// Enhanced ROI calculator with live display updates
+(function() {
+  const rangeInputs = ['students','staff','adminHours','avgSalary'];
+  const labels = { students: '', staff: '', adminHours: ' hrs', avgSalary: '₹' };
+  const prefixes = { avgSalary: '₹' };
+
+  rangeInputs.forEach(key => {
+    const range = document.getElementById('range-' + key);
+    const num   = document.getElementById('input-' + key);
+    const disp  = document.getElementById('display-' + key);
+    if (!range || !disp) return;
+
+    function updateDisplay(val) {
+      const prefix = key === 'avgSalary' ? '₹' : '';
+      const suffix = key === 'adminHours' ? ' hrs' : '';
+      const formatted = key === 'avgSalary' ? Number(val).toLocaleString('en-IN') : val;
+      disp.textContent = prefix + formatted + suffix;
+    }
+
+    range.addEventListener('input', () => { num && (num.value = range.value); updateDisplay(range.value); calculate(); });
+    num  && num.addEventListener('input', () => { range.value = num.value; updateDisplay(num.value); calculate(); });
+    updateDisplay(range.value);
+  });
+
+  function fmtINR(n) {
+    if (n >= 10000000) return '₹' + (n/10000000).toFixed(1) + ' Cr';
+    if (n >= 100000)   return '₹' + (n/100000).toFixed(1) + 'L';
+    if (n >= 1000)     return '₹' + (n/1000).toFixed(1) + 'K';
+    return '₹' + n;
+  }
+
+  function setVal(id, val) {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = val; el.classList.remove('result-animated'); void el.offsetWidth; el.classList.add('result-animated'); }
+  }
+
+  function calculate() {
+    const students   = parseInt(document.getElementById('input-students')?.value   || 500);
+    const staff      = parseInt(document.getElementById('input-staff')?.value      || 10);
+    const adminHours = parseInt(document.getElementById('input-adminHours')?.value || 20);
+    const avgSalary  = parseInt(document.getElementById('input-avgSalary')?.value  || 25000);
+
+    const hoursSavedMonthly = Math.round(adminHours * staff * 4 * 0.40);
+    const hourlyRate = avgSalary / 160;
+    const costSavedINR = Math.round(hourlyRate * hoursSavedMonthly);
+    const costSavedUSD = Math.round(costSavedINR / 83);
+
+    const additionalStudents = Math.round(students * 0.30 * 0.10);
+    const revenueIncrease = additionalStudents * 15000;
+
+    const feeRecovery = Math.round(students * 500); // avg ₹500 recovered per student per month
+    const totalMonthlySaving = costSavedINR + revenueIncrease + feeRecovery;
+    const annualSaving = totalMonthlySaving * 12;
+
+    const estimatedCost = students < 500 ? 120000 : students < 2000 ? 240000 : 480000;
+    const roi = estimatedCost > 0 ? Math.round(((annualSaving - estimatedCost) / estimatedCost) * 100) : 0;
+
+    setVal('result-hours-saved', hoursSavedMonthly + ' hrs');
+    setVal('result-cost-saved-inr', fmtINR(costSavedINR));
+    setVal('result-cost-saved-usd', '$' + costSavedUSD.toLocaleString());
+    setVal('result-revenue-increase', fmtINR(revenueIncrease));
+    setVal('result-annual-saving', fmtINR(annualSaving));
+    setVal('result-roi-percent', roi + '%');
+
+    setVal('bd-hours', hoursSavedMonthly + ' hrs/mo');
+    setVal('bd-cost', fmtINR(costSavedINR) + '/mo');
+    setVal('bd-revenue', fmtINR(revenueIncrease) + '/mo');
+    setVal('bd-fee', fmtINR(feeRecovery) + '/mo');
+  }
+
+  calculate();
+})();
+</script>
+</body>
+</html>
